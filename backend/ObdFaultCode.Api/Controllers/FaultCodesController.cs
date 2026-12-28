@@ -12,19 +12,23 @@ public sealed class FaultCodesController(FaultCodeCatalogue catalogue) : Control
     /// <param name="system">Powertrain, Body, Chassis or Network.</param>
     /// <param name="severity">Low, Medium, High or Critical.</param>
     /// <param name="search">Free text matched against code, title and explanation.</param>
+    /// <param name="cancellationToken">Request cancellation.</param>
     [HttpGet]
-    public ActionResult<IReadOnlyList<FaultCode>> List(
+    public async Task<ActionResult<IReadOnlyList<FaultCode>>> List(
         [FromQuery] string? system,
         [FromQuery] Severity? severity,
-        [FromQuery] string? search)
+        [FromQuery] string? search,
+        CancellationToken cancellationToken)
     {
-        var results = catalogue.Search(system, severity, search);
+        var results = await catalogue.SearchAsync(system, severity, search, cancellationToken);
         return Ok(results);
     }
 
     /// <summary>The distinct systems present in the catalogue.</summary>
     [HttpGet("systems")]
-    public ActionResult<IReadOnlyList<string>> Systems() => Ok(catalogue.Systems);
+    public async Task<ActionResult<IReadOnlyList<string>>> Systems(
+        CancellationToken cancellationToken) =>
+        Ok(await catalogue.SystemsAsync(cancellationToken));
 
     /// <summary>
     /// Looks up one code. Input is case-insensitive and may carry surrounding
@@ -32,9 +36,10 @@ public sealed class FaultCodesController(FaultCodeCatalogue catalogue) : Control
     /// with a plain-language problem detail — never a guess.
     /// </summary>
     [HttpGet("{code}")]
-    public ActionResult<FaultCode> Get(string code)
+    public async Task<ActionResult<FaultCode>> Get(
+        string code, CancellationToken cancellationToken)
     {
-        var entry = catalogue.Find(code);
+        var entry = await catalogue.FindAsync(code, cancellationToken);
         if (entry is null)
         {
             return Problem(

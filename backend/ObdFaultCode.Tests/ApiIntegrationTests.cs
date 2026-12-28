@@ -2,12 +2,46 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Extensions.Configuration;
 using ObdFaultCode.Api.Models;
 
 namespace ObdFaultCode.Tests;
 
-public sealed class ApiIntegrationTests : IClassFixture<WebApplicationFactory<Program>>
+/// <summary>
+/// Boots the real app against a throwaway SQLite file so integration tests
+/// never touch a developer's fault-codes.db, and the startup seeding path
+/// is exercised end to end.
+/// </summary>
+public sealed class ApiFactory : WebApplicationFactory<Program>
+{
+    private readonly string _dbPath =
+        Path.Combine(Path.GetTempPath(), $"obd-tests-{Guid.NewGuid():N}.db");
+
+    protected override void ConfigureWebHost(IWebHostBuilder builder)
+    {
+        builder.ConfigureAppConfiguration((_, config) =>
+            config.AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["ConnectionStrings:FaultCodes"] = $"Data Source={_dbPath}",
+            }));
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        base.Dispose(disposing);
+        if (disposing)
+        {
+            foreach (var suffix in new[] { "", "-shm", "-wal" })
+            {
+                try { File.Delete(_dbPath + suffix); } catch (IOException) { }
+            }
+        }
+    }
+}
+
+public sealed class ApiIntegrationTests : IClassFixture<ApiFactory>
 {
     private readonly HttpClient _client;
 
@@ -16,7 +50,7 @@ public sealed class ApiIntegrationTests : IClassFixture<WebApplicationFactory<Pr
         Converters = { new JsonStringEnumConverter() },
     };
 
-    public ApiIntegrationTests(WebApplicationFactory<Program> factory)
+    public ApiIntegrationTests(ApiFactory factory)
     {
         _client = factory.CreateClient();
     }
@@ -70,5 +104,16 @@ public sealed class ApiIntegrationTests : IClassFixture<WebApplicationFactory<Pr
         Assert.NotNull(systems);
         Assert.Contains("Powertrain", systems);
         Assert.Contains("Network", systems);
+    }
+
+    [Fact]
+    public async Task List_ReturnsSeededCatalogue()
+    {
+        var results = await _client.GetFromJsonAsync<List<FaultCode>>(
+            "/api/fault-codes", JsonOptions);
+
+        Assert.NotNull(results);
+        Assert.True(results.Count >= 26, $"expected the seeded catalogue, got {results.Count}");
+        Assert.Contains(results, c => c.Code == "P0300" && c.CommonCauses.Count > 0);
     }
 }

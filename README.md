@@ -23,10 +23,10 @@ explanation instead of guessing.
 ## Stack
 
 - ASP.NET Core 8 Web API (controllers, Swagger/OpenAPI in Development)
-- In-memory catalogue service (26 generic codes across the Powertrain, Body,
-  Chassis and Network families) — persistence is a planned next step
-- xUnit tests: catalogue unit tests + API integration tests through
-  `WebApplicationFactory`
+- EF Core 8 + SQLite persistence: 26 generic codes across the Powertrain,
+  Body, Chassis and Network families, seeded from `Data/fault-codes.json`
+- xUnit tests: catalogue tests against real in-memory SQLite + API
+  integration tests through `WebApplicationFactory` (throwaway DB file)
 - GitHub Actions CI (build + test)
 
 ## Architecture
@@ -36,9 +36,14 @@ backend/
 ├── ObdFaultCode.Api/
 │   ├── Controllers/FaultCodesController.cs   # HTTP surface
 │   ├── Models/FaultCode.cs                   # DTO + Severity enum
-│   └── Services/FaultCodeCatalogue.cs        # seed data, normalisation, search
+│   ├── Services/FaultCodeCatalogue.cs        # normalisation + EF queries
+│   └── Data/
+│       ├── fault-codes.json                  # seed data (source of truth)
+│       ├── FaultCodeEntity.cs                # persistence shape
+│       ├── ObdDbContext.cs                   # EF model (SQLite)
+│       └── FaultCodeSeeder.cs                # seed-file → DB sync
 └── ObdFaultCode.Tests/
-    ├── FaultCodeCatalogueTests.cs            # unit tests
+    ├── FaultCodeCatalogueTests.cs            # catalogue + seeder tests
     └── ApiIntegrationTests.cs                # end-to-end HTTP tests
 ```
 
@@ -50,9 +55,19 @@ Design choices worth noting:
 - **Severity as a first-class field** (`Low` / `Medium` / `High` /
   `Critical`), serialised as a string, so clients can sort and warn
   sensibly.
-- **Every entry is complete by test**: a unit test fails if any catalogue
+- **Every entry is complete by test**: a test fails if any catalogue
   entry lacks a title, explanation, causes or drive advice, or if codes
-  are duplicated.
+  are duplicated. The seeder validates the same rules at startup and
+  fails fast on a bad seed file instead of serving a broken catalogue.
+- **Seed file is the source of truth**: on startup the API syncs
+  `Data/fault-codes.json` (embedded in the assembly) into SQLite —
+  inserts, updates and removals — so catalogue edits are a data-file
+  change plus a restart. The schema uses `EnsureCreated`, not
+  migrations: this is reference data with nothing user-owned to migrate.
+  Severity is stored as readable text and common causes as a JSON array,
+  so the database file stays inspectable by hand.
+- **Search wildcards are literal**: free-text search uses SQLite `LIKE`
+  with `%`/`_` escaped, so searching for `%` does not match everything.
 
 ## Endpoints
 
@@ -89,20 +104,27 @@ dotnet run --project backend/ObdFaultCode.Api
 # Swagger UI: http://localhost:5000/swagger
 ```
 
+On first start this creates `fault-codes.db` (SQLite) in the working
+directory and seeds it from `Data/fault-codes.json`; later starts re-sync
+the seed file into it. Override the location with the
+`ConnectionStrings:FaultCodes` setting.
+
 ## Tests
 
 ```bash
 dotnet test backend/ObdFaultCode.sln
 ```
 
-Unit tests cover code normalisation, malformed/unknown input, catalogue
-completeness, and filtering; integration tests boot the real app and check
-the HTTP contract (200 with a plain-language entry, lowercase codes, 404
-problem detail, severity filtering, systems list).
+Catalogue tests run against real in-memory SQLite seeded from the shipped
+seed file, covering code normalisation, malformed/unknown input, catalogue
+completeness, filtering, literal-wildcard search, and seeder idempotency /
+drift repair. Integration tests boot the real app against a throwaway
+SQLite file and check the HTTP contract (200 with a plain-language entry,
+lowercase codes, 404 problem detail, severity filtering, systems list,
+seeded catalogue).
 
 ## Roadmap
 
-- Persist the catalogue with EF Core + SQLite and seed it from data files
 - Grow coverage of generic codes, with a source noted per entry
 - A small React/TypeScript lookup UI on top of the API
 - Hebrew explanations alongside the English ones

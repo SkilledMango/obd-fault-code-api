@@ -8,7 +8,14 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="8.0.34" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.8" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.7.3" />
+  </ItemGroup>
+
+  <!-- Seed data travels inside the assembly so the API can rebuild its
+       SQLite catalogue anywhere it runs; the file stays reviewable in git. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Data\fault-codes.json" />
   </ItemGroup>
 
 </Project>
