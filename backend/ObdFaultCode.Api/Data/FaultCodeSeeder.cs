@@ -51,6 +51,7 @@ public static class FaultCodeSeeder
         var seed = LoadSeed();
 
         await db.Database.EnsureCreatedAsync(cancellationToken);
+        await EnsureSourceColumnAsync(db, cancellationToken);
 
         var existing = await db.FaultCodes
             .ToDictionaryAsync(e => e.Code, StringComparer.OrdinalIgnoreCase, cancellationToken);
@@ -77,6 +78,56 @@ public static class FaultCodeSeeder
 
         await db.SaveChangesAsync(cancellationToken);
         return seed.Count;
+    }
+
+    /// <summary>
+    /// EnsureCreated never alters an existing database, so a database
+    /// created before the Source column existed would break every query.
+    /// Add the column if it is missing; the sync below then fills it from
+    /// the seed file. (Still no migrations: this is reference data, and
+    /// this one additive upgrade is the whole schema history so far.)
+    /// </summary>
+    private static async Task EnsureSourceColumnAsync(
+        ObdDbContext db, CancellationToken cancellationToken)
+    {
+        var connection = db.Database.GetDbConnection();
+        var wasClosed = connection.State != System.Data.ConnectionState.Open;
+        if (wasClosed)
+        {
+            await connection.OpenAsync(cancellationToken);
+        }
+
+        try
+        {
+            await using var pragma = connection.CreateCommand();
+            pragma.CommandText = "PRAGMA table_info(FaultCodes);";
+            var hasSource = false;
+            await using (var reader = await pragma.ExecuteReaderAsync(cancellationToken))
+            {
+                while (await reader.ReadAsync(cancellationToken))
+                {
+                    // Column 1 of table_info is the column name.
+                    if (string.Equals(reader.GetString(1), "Source", StringComparison.OrdinalIgnoreCase))
+                    {
+                        hasSource = true;
+                    }
+                }
+            }
+
+            if (!hasSource)
+            {
+                await db.Database.ExecuteSqlRawAsync(
+                    "ALTER TABLE FaultCodes ADD COLUMN Source TEXT NOT NULL DEFAULT '';",
+                    cancellationToken);
+            }
+        }
+        finally
+        {
+            if (wasClosed)
+            {
+                await connection.CloseAsync();
+            }
+        }
     }
 
     /// <summary>
@@ -109,11 +160,12 @@ public static class FaultCodeSeeder
                 || string.IsNullOrWhiteSpace(code.PlainExplanation)
                 || code.CommonCauses.Count == 0
                 || code.CommonCauses.Any(string.IsNullOrWhiteSpace)
-                || string.IsNullOrWhiteSpace(code.DriveAdvice))
+                || string.IsNullOrWhiteSpace(code.DriveAdvice)
+                || string.IsNullOrWhiteSpace(code.Source))
             {
                 throw new InvalidOperationException(
                     $"Seed entry '{code.Code}' is incomplete: system, title, explanation, " +
-                    "at least one cause and drive advice are all required.");
+                    "at least one cause, drive advice and a definition source are all required.");
             }
         }
     }

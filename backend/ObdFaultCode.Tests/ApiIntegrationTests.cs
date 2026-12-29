@@ -113,7 +113,8 @@ public sealed class ApiIntegrationTests : IClassFixture<ApiFactory>
             "/api/fault-codes", JsonOptions);
 
         Assert.NotNull(results);
-        Assert.True(results.Count >= 26, $"expected the seeded catalogue, got {results.Count}");
+        Assert.True(results.Count >= 40, $"expected the seeded catalogue, got {results.Count}");
         Assert.Contains(results, c => c.Code == "P0300" && c.CommonCauses.Count > 0);
+        Assert.All(results, c => Assert.False(string.IsNullOrWhiteSpace(c.Source)));
     }
 }

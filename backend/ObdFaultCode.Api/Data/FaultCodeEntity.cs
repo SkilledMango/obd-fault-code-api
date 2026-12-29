@@ -25,8 +25,11 @@ public sealed class FaultCodeEntity
 
     public string DriveAdvice { get; set; } = string.Empty;
 
+    /// <summary>Where the code's standard definition comes from, e.g. SAE J2012.</summary>
+    public string Source { get; set; } = string.Empty;
+
     public FaultCode ToDto() => new(
-        Code, System, Title, PlainExplanation, Severity, CommonCauses, DriveAdvice);
+        Code, System, Title, PlainExplanation, Severity, CommonCauses, DriveAdvice, Source);
 
     public static FaultCodeEntity FromDto(FaultCode code) => new()
     {
@@ -37,6 +40,7 @@ public sealed class FaultCodeEntity
         Severity = code.Severity,
         CommonCauses = [.. code.CommonCauses],
         DriveAdvice = code.DriveAdvice,
+        Source = code.Source,
     };
 
     /// <summary>Copies every field from <paramref name="source"/> onto this row.</summary>
@@ -48,5 +52,6 @@ public sealed class FaultCodeEntity
         Severity = source.Severity;
         CommonCauses = [.. source.CommonCauses];
         DriveAdvice = source.DriveAdvice;
+        Source = source.Source;
     }
 }

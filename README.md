@@ -23,7 +23,7 @@ explanation instead of guessing.
 ## Stack
 
 - ASP.NET Core 8 Web API (controllers, Swagger/OpenAPI in Development)
-- EF Core 8 + SQLite persistence: 26 generic codes across the Powertrain,
+- EF Core 8 + SQLite persistence: 40 generic codes across the Powertrain,
   Body, Chassis and Network families, seeded from `Data/fault-codes.json`
 - xUnit tests: catalogue tests against real in-memory SQLite + API
   integration tests through `WebApplicationFactory` (throwaway DB file)
@@ -66,6 +66,14 @@ Design choices worth noting:
   migrations: this is reference data with nothing user-owned to migrate.
   Severity is stored as readable text and common causes as a JSON array,
   so the database file stays inspectable by hand.
+- **Every entry names its definition source**: each code carries a
+  `source` field (currently the SAE J2012 generic DTC definition for all
+  40 entries), enforced by the seeder and by tests, so no entry can ship
+  without provenance. The plain-language explanation, causes and drive
+  advice are written for this project — they are guidance, not a
+  substitute for the manufacturer's service manual. (An earlier
+  manufacturer-specific B1xxx entry was removed for exactly this reason:
+  it did not belong in a generic-only catalogue.)
 - **Search wildcards are literal**: free-text search uses SQLite `LIKE`
   with `%`/`_` escaped, so searching for `%` does not match everything.
 
@@ -91,7 +99,8 @@ curl http://localhost:5000/api/fault-codes/p0300
   "plainExplanation": "One or more cylinders are misfiring at random rather than one cylinder consistently, so combustion is uneven.",
   "severity": "High",
   "commonCauses": ["Worn spark plugs or ignition coils", "Fuel delivery problem", "Vacuum leak or low compression"],
-  "driveAdvice": "Avoid high load and long drives; a flashing check-engine light means slow down and stop safely."
+  "driveAdvice": "Avoid high load and long drives; a flashing check-engine light means slow down and stop safely.",
+  "source": "SAE J2012 generic DTC definition"
 }
 ```
 
@@ -117,15 +126,16 @@ dotnet test backend/ObdFaultCode.sln
 
 Catalogue tests run against real in-memory SQLite seeded from the shipped
 seed file, covering code normalisation, malformed/unknown input, catalogue
-completeness, filtering, literal-wildcard search, and seeder idempotency /
-drift repair. Integration tests boot the real app against a throwaway
+completeness (including a definition source on every entry), filtering,
+literal-wildcard search, seeder idempotency / drift repair, and upgrading
+a database created before the `Source` column existed. Integration tests boot the real app against a throwaway
 SQLite file and check the HTTP contract (200 with a plain-language entry,
 lowercase codes, 404 problem detail, severity filtering, systems list,
 seeded catalogue).
 
 ## Roadmap
 
-- Grow coverage of generic codes, with a source noted per entry
+- Keep growing coverage of generic codes (40 so far, each with its definition source)
 - A small React/TypeScript lookup UI on top of the API
 - Hebrew explanations alongside the English ones
 

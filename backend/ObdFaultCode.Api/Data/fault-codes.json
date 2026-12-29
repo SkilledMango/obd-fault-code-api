@@ -10,20 +10,8 @@
       "Faulty airbag module",
       "Previous crash repair issue"
     ],
-    "driveAdvice": "Airbag faults are safety-critical; have a qualified technician inspect it before carrying passengers."
-  },
-  {
-    "code": "B1000",
-    "system": "Body",
-    "title": "Electronic control unit fault (body)",
-    "plainExplanation": "A body control module reported an internal fault, which can affect lights, locks and other body electronics.",
-    "severity": "Medium",
-    "commonCauses": [
-      "Internal module failure",
-      "Low supply voltage",
-      "Water ingress"
-    ],
-    "driveAdvice": "Check that lights and locks work before driving; book a diagnostic session."
+    "driveAdvice": "Airbag faults are safety-critical; have a qualified technician inspect it before carrying passengers.",
+    "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "C0035",
@@ -36,7 +24,8 @@
       "Wiring damage near the wheel",
       "Wheel bearing play"
     ],
-    "driveAdvice": "Normal braking still works, but ABS may not; drive cautiously, especially in the wet."
+    "driveAdvice": "Normal braking still works, but ABS may not; drive cautiously, especially in the wet.",
+    "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "C0265",
@@ -49,7 +38,22 @@
       "Blown fuse or corroded connection",
       "Faulty ABS module"
     ],
-    "driveAdvice": "Drive cautiously and have the braking system inspected promptly."
+    "driveAdvice": "Drive cautiously and have the braking system inspected promptly.",
+    "source": "SAE J2012 generic DTC definition"
+  },
+  {
+    "code": "P0011",
+    "system": "Powertrain",
+    "title": "\"A\" camshaft position timing over-advanced or system performance (bank 1)",
+    "plainExplanation": "The intake camshaft on bank 1 is timed further advanced than commanded, or the variable valve timing system is not responding as expected.",
+    "severity": "Medium",
+    "commonCauses": [
+      "Low or dirty engine oil affecting the VVT actuator",
+      "Faulty oil control valve",
+      "Timing chain wear or incorrect timing"
+    ],
+    "driveAdvice": "Check the oil level first and drive gently; get it diagnosed promptly, as valve timing affects power and emissions.",
+    "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0101",
@@ -62,7 +66,22 @@
       "Air leak after the sensor",
       "Clogged air filter"
     ],
-    "driveAdvice": "Usually safe to drive gently to a garage; expect rough idling or higher fuel use."
+    "driveAdvice": "Usually safe to drive gently to a garage; expect rough idling or higher fuel use.",
+    "source": "SAE J2012 generic DTC definition"
+  },
+  {
+    "code": "P0102",
+    "system": "Powertrain",
+    "title": "Mass air flow sensor circuit low input",
+    "plainExplanation": "The mass air flow sensor is reporting far less air entering the engine than is plausible, so fuelling calculations are based on bad data.",
+    "severity": "Medium",
+    "commonCauses": [
+      "Disconnected or damaged sensor connector",
+      "Failed mass air flow sensor",
+      "Wiring short or open circuit"
+    ],
+    "driveAdvice": "Usually safe to drive gently to a garage; expect poor running, stalling or higher fuel use.",
+    "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0113",
@@ -75,7 +94,22 @@
       "Wiring fault",
       "Sensor failure"
     ],
-    "driveAdvice": "Safe to drive; book a check soon, as fuel economy and emissions suffer."
+    "driveAdvice": "Safe to drive; book a check soon, as fuel economy and emissions suffer.",
+    "source": "SAE J2012 generic DTC definition"
+  },
+  {
+    "code": "P0118",
+    "system": "Powertrain",
+    "title": "Engine coolant temperature sensor circuit high input",
+    "plainExplanation": "The coolant temperature sensor is reporting an implausibly cold engine, so the computer may over-fuel and run the cooling fans incorrectly.",
+    "severity": "Medium",
+    "commonCauses": [
+      "Disconnected or damaged sensor",
+      "Wiring fault",
+      "Failed coolant temperature sensor"
+    ],
+    "driveAdvice": "Drive cautiously and watch the temperature gauge; a wrong reading can hide real overheating.",
+    "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0128",
@@ -88,7 +122,8 @@
       "Low coolant level",
       "Faulty coolant temperature sensor"
     ],
-    "driveAdvice": "Safe for short trips; fix soon to avoid extra fuel use and cabin heating problems."
+    "driveAdvice": "Safe for short trips; fix soon to avoid extra fuel use and cabin heating problems.",
+    "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0131",
@@ -101,7 +136,22 @@
       "Exhaust leak before the sensor",
       "Fuel delivery problem"
     ],
-    "driveAdvice": "Safe to drive to a garage; a lean mixture can damage the catalytic converter over time."
+    "driveAdvice": "Safe to drive to a garage; a lean mixture can damage the catalytic converter over time.",
+    "source": "SAE J2012 generic DTC definition"
+  },
+  {
+    "code": "P0135",
+    "system": "Powertrain",
+    "title": "Oxygen sensor heater circuit malfunction (bank 1, sensor 1)",
+    "plainExplanation": "The heater that brings the upstream oxygen sensor on bank 1 up to temperature quickly has a circuit fault, delaying accurate fuel control after a cold start.",
+    "severity": "Low",
+    "commonCauses": [
+      "Failed heater element in the oxygen sensor",
+      "Blown fuse or wiring fault",
+      "Corroded connector"
+    ],
+    "driveAdvice": "Safe to drive; book a repair soon, as cold-start emissions and fuel economy suffer.",
+    "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0171",
@@ -114,7 +164,8 @@
       "Weak fuel pump or clogged filter",
       "Dirty mass air flow sensor"
     ],
-    "driveAdvice": "Drive gently and get it checked promptly; prolonged lean running can harm the engine."
+    "driveAdvice": "Drive gently and get it checked promptly; prolonged lean running can harm the engine.",
+    "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0172",
@@ -127,7 +178,22 @@
       "Faulty fuel pressure regulator",
       "Dirty air filter or mass air flow sensor"
     ],
-    "driveAdvice": "Safe for a short drive to a garage; watch for fuel smell or black exhaust smoke."
+    "driveAdvice": "Safe for a short drive to a garage; watch for fuel smell or black exhaust smoke.",
+    "source": "SAE J2012 generic DTC definition"
+  },
+  {
+    "code": "P0201",
+    "system": "Powertrain",
+    "title": "Injector circuit/open — cylinder 1",
+    "plainExplanation": "There is an electrical fault in the fuel injector circuit for cylinder 1, so that cylinder may receive no fuel.",
+    "severity": "High",
+    "commonCauses": [
+      "Failed fuel injector",
+      "Damaged injector wiring or connector",
+      "Driver fault in the engine computer"
+    ],
+    "driveAdvice": "Drive only briefly and gently; a dead cylinder causes misfire-like running and can damage the catalytic converter.",
+    "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0300",
@@ -140,7 +206,8 @@
       "Fuel delivery problem",
       "Vacuum leak or low compression"
     ],
-    "driveAdvice": "Avoid high load and long drives; a flashing check-engine light means slow down and stop safely."
+    "driveAdvice": "Avoid high load and long drives; a flashing check-engine light means slow down and stop safely.",
+    "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0301",
@@ -153,7 +220,22 @@
       "Clogged injector",
       "Low compression"
     ],
-    "driveAdvice": "Drive gently and briefly only; unburnt fuel can overheat the catalytic converter."
+    "driveAdvice": "Drive gently and briefly only; unburnt fuel can overheat the catalytic converter.",
+    "source": "SAE J2012 generic DTC definition"
+  },
+  {
+    "code": "P0302",
+    "system": "Powertrain",
+    "title": "Cylinder 2 misfire detected",
+    "plainExplanation": "Cylinder 2 is not firing properly, so the engine runs unevenly and loses power.",
+    "severity": "High",
+    "commonCauses": [
+      "Faulty spark plug or ignition coil on cylinder 2",
+      "Clogged injector",
+      "Low compression"
+    ],
+    "driveAdvice": "Drive gently and briefly only; unburnt fuel can overheat the catalytic converter.",
+    "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0325",
@@ -165,7 +247,8 @@
       "Failed knock sensor",
       "Damaged wiring or connector"
     ],
-    "driveAdvice": "Avoid hard acceleration until repaired; normal gentle driving is usually fine."
+    "driveAdvice": "Avoid hard acceleration until repaired; normal gentle driving is usually fine.",
+    "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0335",
@@ -178,7 +261,8 @@
       "Damaged wiring",
       "Reluctor ring problem"
     ],
-    "driveAdvice": "The engine may stall or refuse to start; do not rely on the car until this is fixed."
+    "driveAdvice": "The engine may stall or refuse to start; do not rely on the car until this is fixed.",
+    "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0340",
@@ -191,7 +275,22 @@
       "Timing belt/chain problem",
       "Wiring fault"
     ],
-    "driveAdvice": "Get it checked promptly; hard starting and stalling are common with this code."
+    "driveAdvice": "Get it checked promptly; hard starting and stalling are common with this code.",
+    "source": "SAE J2012 generic DTC definition"
+  },
+  {
+    "code": "P0351",
+    "system": "Powertrain",
+    "title": "Ignition coil \"A\" primary/secondary circuit",
+    "plainExplanation": "The ignition coil circuit for cylinder 1 (coil A) has an electrical fault, so that cylinder may not get a spark.",
+    "severity": "High",
+    "commonCauses": [
+      "Failed ignition coil",
+      "Damaged coil wiring or connector",
+      "Worn spark plug overloading the coil"
+    ],
+    "driveAdvice": "Drive gently and briefly only; misfiring can overheat the catalytic converter.",
+    "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0401",
@@ -204,7 +303,22 @@
       "Stuck EGR valve",
       "Faulty EGR position sensor"
     ],
-    "driveAdvice": "Safe to drive; schedule a repair, as emissions will fail inspection in many places."
+    "driveAdvice": "Safe to drive; schedule a repair, as emissions will fail inspection in many places.",
+    "source": "SAE J2012 generic DTC definition"
+  },
+  {
+    "code": "P0410",
+    "system": "Powertrain",
+    "title": "Secondary air injection system malfunction",
+    "plainExplanation": "The system that pumps extra air into the exhaust on cold starts to cut emissions is not working as commanded.",
+    "severity": "Low",
+    "commonCauses": [
+      "Failed secondary air pump",
+      "Stuck air injection valve",
+      "Vacuum hose or wiring fault"
+    ],
+    "driveAdvice": "Safe to drive; it mainly affects cold-start emissions and inspection results.",
+    "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0420",
@@ -218,7 +332,23 @@
       "Faulty downstream oxygen sensor",
       "Long-running misfire or rich mixture"
     ],
-    "driveAdvice": "Safe to drive short-term; fix the root cause first, or a new converter will fail the same way."
+    "driveAdvice": "Safe to drive short-term; fix the root cause first, or a new converter will fail the same way.",
+    "source": "SAE J2012 generic DTC definition"
+  },
+  {
+    "code": "P0430",
+    "system": "Powertrain",
+    "title": "Catalyst system efficiency below threshold (bank 2)",
+    "plainExplanation": "The catalytic converter on bank 2 is no longer cleaning the exhaust as effectively as it should.",
+    "severity": "Medium",
+    "commonCauses": [
+      "Ageing catalytic converter",
+      "Exhaust leak",
+      "Faulty downstream oxygen sensor",
+      "Long-running misfire or rich mixture"
+    ],
+    "driveAdvice": "Safe to drive short-term; fix the root cause first, or a new converter will fail the same way.",
+    "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0442",
@@ -231,7 +361,22 @@
       "Cracked vapour hose",
       "Faulty purge or vent valve"
     ],
-    "driveAdvice": "Check the fuel cap first \u2014 tighten it and see if the light clears after a few trips."
+    "driveAdvice": "Check the fuel cap first — tighten it and see if the light clears after a few trips.",
+    "source": "SAE J2012 generic DTC definition"
+  },
+  {
+    "code": "P0446",
+    "system": "Powertrain",
+    "title": "Evaporative emission system vent control circuit malfunction",
+    "plainExplanation": "The vent valve circuit in the fuel vapour recovery system has a fault, so the system cannot seal or vent as commanded.",
+    "severity": "Low",
+    "commonCauses": [
+      "Failed vent valve or solenoid",
+      "Damaged wiring near the fuel tank",
+      "Blocked vent hose or filter"
+    ],
+    "driveAdvice": "Safe to drive; schedule a repair, as the fault will fail emissions inspection in many places.",
+    "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0455",
@@ -244,7 +389,22 @@
       "Disconnected vapour hose",
       "Failed vent valve"
     ],
-    "driveAdvice": "Check the fuel cap; if you smell fuel strongly, do not drive and get help."
+    "driveAdvice": "Check the fuel cap; if you smell fuel strongly, do not drive and get help.",
+    "source": "SAE J2012 generic DTC definition"
+  },
+  {
+    "code": "P0500",
+    "system": "Powertrain",
+    "title": "Vehicle speed sensor malfunction",
+    "plainExplanation": "The computer is not getting a reliable road-speed signal, which can affect the speedometer, cruise control and automatic shift timing.",
+    "severity": "Medium",
+    "commonCauses": [
+      "Failed vehicle speed sensor",
+      "Damaged sensor wiring",
+      "Faulty instrument cluster or ABS signal"
+    ],
+    "driveAdvice": "Drive cautiously — the speedometer may read wrong — and get it checked soon.",
+    "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0507",
@@ -257,7 +417,8 @@
       "Dirty or stuck throttle body",
       "Faulty idle air control valve"
     ],
-    "driveAdvice": "Safe to drive; a high idle wastes fuel and makes low-speed control jerky."
+    "driveAdvice": "Safe to drive; a high idle wastes fuel and makes low-speed control jerky.",
+    "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0562",
@@ -270,7 +431,8 @@
       "Weak or dead battery",
       "Corroded battery terminals or grounds"
     ],
-    "driveAdvice": "The car may stall once the battery drains; drive directly to a garage or call for help."
+    "driveAdvice": "The car may stall once the battery drains; drive directly to a garage or call for help.",
+    "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0606",
@@ -283,7 +445,8 @@
       "Low or unstable supply voltage",
       "Software fault"
     ],
-    "driveAdvice": "Do not rely on the car; have it towed or checked before driving further."
+    "driveAdvice": "Do not rely on the car; have it towed or checked before driving further.",
+    "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0700",
@@ -296,7 +459,8 @@
       "Low transmission fluid",
       "Solenoid or sensor failure"
     ],
-    "driveAdvice": "Read the transmission codes for the real cause; avoid long or loaded drives until then."
+    "driveAdvice": "Read the transmission codes for the real cause; avoid long or loaded drives until then.",
+    "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0715",
@@ -309,7 +473,50 @@
       "Damaged wiring",
       "Internal transmission problem"
     ],
-    "driveAdvice": "Expect harsh or delayed shifts; drive gently to a garage."
+    "driveAdvice": "Expect harsh or delayed shifts; drive gently to a garage.",
+    "source": "SAE J2012 generic DTC definition"
+  },
+  {
+    "code": "P0720",
+    "system": "Powertrain",
+    "title": "Output speed sensor circuit malfunction",
+    "plainExplanation": "The transmission output speed signal is missing or implausible, so shift timing and speedometer readings may be wrong.",
+    "severity": "High",
+    "commonCauses": [
+      "Failed output speed sensor",
+      "Damaged wiring",
+      "Internal transmission problem"
+    ],
+    "driveAdvice": "Expect harsh or delayed shifts; drive gently to a garage.",
+    "source": "SAE J2012 generic DTC definition"
+  },
+  {
+    "code": "P0730",
+    "system": "Powertrain",
+    "title": "Incorrect gear ratio",
+    "plainExplanation": "The transmission is not achieving the gear ratio it was commanded to, which can mean slipping clutches or a hydraulic fault.",
+    "severity": "High",
+    "commonCauses": [
+      "Low or degraded transmission fluid",
+      "Failing shift solenoid",
+      "Internal clutch wear"
+    ],
+    "driveAdvice": "Avoid long or loaded drives; continued slipping can destroy the transmission.",
+    "source": "SAE J2012 generic DTC definition"
+  },
+  {
+    "code": "P0740",
+    "system": "Powertrain",
+    "title": "Torque converter clutch circuit malfunction",
+    "plainExplanation": "The lock-up clutch inside the torque converter is not engaging as commanded, so cruising revs and fuel use rise.",
+    "severity": "Medium",
+    "commonCauses": [
+      "Failed torque converter clutch solenoid",
+      "Wiring fault",
+      "Low transmission fluid"
+    ],
+    "driveAdvice": "Usually safe for a short drive; book a transmission check before a long motorway trip.",
+    "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "U0100",
@@ -322,7 +529,22 @@
       "CAN bus wiring damage",
       "Failed ECU"
     ],
-    "driveAdvice": "The car may not start or may stall; this needs professional diagnosis."
+    "driveAdvice": "The car may not start or may stall; this needs professional diagnosis.",
+    "source": "SAE J2012 generic DTC definition"
+  },
+  {
+    "code": "U0101",
+    "system": "Network",
+    "title": "Lost communication with transmission control module",
+    "plainExplanation": "Other modules have stopped hearing from the transmission computer on the vehicle network, which usually points to power, ground or bus wiring.",
+    "severity": "Critical",
+    "commonCauses": [
+      "Transmission module power or ground fault",
+      "CAN bus wiring damage",
+      "Failed transmission control module"
+    ],
+    "driveAdvice": "The car may be stuck in one gear or refuse to move; this needs professional diagnosis.",
+    "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "U0121",
@@ -335,6 +557,7 @@
       "CAN bus wiring damage",
       "Failed ABS module"
     ],
-    "driveAdvice": "Brakes still work without ABS; drive cautiously and get it inspected."
+    "driveAdvice": "Brakes still work without ABS; drive cautiously and get it inspected.",
+    "source": "SAE J2012 generic DTC definition"
   }
 ]

@@ -46,6 +46,7 @@ public sealed class ObdDbContext(DbContextOptions<ObdDbContext> options)
                 .HasConversion(causesConverter, causesComparer)
                 .IsRequired();
             entity.Property(e => e.DriveAdvice).IsRequired();
+            entity.Property(e => e.Source).IsRequired();
 
             entity.HasIndex(e => e.System);
             entity.HasIndex(e => e.Severity);

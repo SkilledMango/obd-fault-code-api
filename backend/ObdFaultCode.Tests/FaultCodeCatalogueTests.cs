@@ -81,6 +81,7 @@ public sealed class FaultCodeCatalogueTests : IAsyncLifetime
             Assert.False(string.IsNullOrWhiteSpace(entry.PlainExplanation));
             Assert.NotEmpty(entry.CommonCauses);
             Assert.False(string.IsNullOrWhiteSpace(entry.DriveAdvice));
+            Assert.False(string.IsNullOrWhiteSpace(entry.Source));
         });
     }
 
@@ -146,6 +147,7 @@ public sealed class FaultCodeCatalogueTests : IAsyncLifetime
             Severity = Severity.Low,
             CommonCauses = ["Stale"],
             DriveAdvice = "None.",
+            Source = "Stale",
         });
         await _db.SaveChangesAsync();
         _db.ChangeTracker.Clear();
@@ -165,5 +167,43 @@ public sealed class FaultCodeCatalogueTests : IAsyncLifetime
         await FaultCodeSeeder.SyncAsync(_db);
         _db.ChangeTracker.Clear();
         Assert.Equal(before.Count, (await _catalogue.AllAsync()).Count);
+    }
+
+    [Fact]
+    public async Task Seeder_UpgradesDatabaseCreatedBeforeSourceColumn()
+    {
+        // A database from the previous release: same table, no Source
+        // column. EnsureCreated alone would leave it broken; the seeder
+        // must add the column and fill it from the seed file.
+        await using var connection = new SqliteConnection("Data Source=:memory:");
+        await connection.OpenAsync();
+        await using (var create = connection.CreateCommand())
+        {
+            create.CommandText = """
+                CREATE TABLE FaultCodes (
+                    Code TEXT NOT NULL PRIMARY KEY,
+                    System TEXT NOT NULL,
+                    Title TEXT NOT NULL,
+                    PlainExplanation TEXT NOT NULL,
+                    Severity TEXT NOT NULL,
+                    CommonCauses TEXT NOT NULL,
+                    DriveAdvice TEXT NOT NULL
+                );
+                """;
+            await create.ExecuteNonQueryAsync();
+        }
+
+        var options = new DbContextOptionsBuilder<ObdDbContext>()
+            .UseSqlite(connection)
+            .Options;
+        await using var db = new ObdDbContext(options);
+
+        var count = await FaultCodeSeeder.SyncAsync(db);
+
+        Assert.True(count >= 40, $"expected the full catalogue, got {count}");
+        var catalogue = new FaultCodeCatalogue(db);
+        var entry = await catalogue.FindAsync("P0011");
+        Assert.NotNull(entry);
+        Assert.False(string.IsNullOrWhiteSpace(entry.Source));
     }
 }
