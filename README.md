@@ -25,13 +25,20 @@ explanation instead of guessing.
 - ASP.NET Core 8 Web API (controllers, Swagger/OpenAPI in Development)
 - EF Core 8 + SQLite persistence: 40 generic codes across the Powertrain,
   Body, Chassis and Network families, seeded from `Data/fault-codes.json`
+- React 19 + TypeScript lookup UI (Vite): code lookup, catalogue browsing
+  with search/system/severity filters, shareable `?code=` links
 - xUnit tests: catalogue tests against real in-memory SQLite + API
-  integration tests through `WebApplicationFactory` (throwaway DB file)
-- GitHub Actions CI (build + test)
+  integration tests through `WebApplicationFactory` (throwaway DB file);
+  Vitest tests for the UI's API client
+- GitHub Actions CI (backend build + test)
 
 ## Architecture
 
 ```
+frontend/                                   # React + TypeScript lookup UI
+├── src/App.tsx                             # lookup + browse/filter page
+├── src/api.ts                              # typed API client (problem-detail aware)
+└── src/components/                         # detail panel, severity badge
 backend/
 ├── ObdFaultCode.Api/
 │   ├── Controllers/FaultCodesController.cs   # HTTP surface
@@ -76,6 +83,11 @@ Design choices worth noting:
   it did not belong in a generic-only catalogue.)
 - **Search wildcards are literal**: free-text search uses SQLite `LIKE`
   with `%`/`_` escaped, so searching for `%` does not match everything.
+- **The UI surfaces the API's honesty**: an unknown or
+  manufacturer-specific code shows the API's problem-detail explanation
+  verbatim instead of a generic error, and if the API is not running the
+  page says exactly how to start it. In development Vite proxies `/api`
+  to the backend, so no CORS configuration is needed.
 
 ## Endpoints
 
@@ -118,10 +130,20 @@ directory and seeds it from `Data/fault-codes.json`; later starts re-sync
 the seed file into it. Override the location with the
 `ConnectionStrings:FaultCodes` setting.
 
+For the lookup UI (Node.js required), with the API running:
+
+```bash
+cd frontend
+npm install
+npm run dev
+# UI: http://localhost:5173  (a code can be shared as ?code=P0300)
+```
+
 ## Tests
 
 ```bash
 dotnet test backend/ObdFaultCode.sln
+cd frontend && npm test && npm run build
 ```
 
 Catalogue tests run against real in-memory SQLite seeded from the shipped
@@ -131,13 +153,15 @@ literal-wildcard search, seeder idempotency / drift repair, and upgrading
 a database created before the `Source` column existed. Integration tests boot the real app against a throwaway
 SQLite file and check the HTTP contract (200 with a plain-language entry,
 lowercase codes, 404 problem detail, severity filtering, systems list,
-seeded catalogue).
+seeded catalogue). The Vitest suite covers the UI's API client: filter URL
+building, code encoding, problem-detail surfacing and the unreachable-API
+case.
 
 ## Roadmap
 
 - Keep growing coverage of generic codes (40 so far, each with its definition source)
-- A small React/TypeScript lookup UI on top of the API
 - Hebrew explanations alongside the English ones
+- Add the frontend build/test to CI (CI currently covers the backend)
 
 ## License
 
