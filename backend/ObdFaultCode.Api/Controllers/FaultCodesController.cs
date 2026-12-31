@@ -11,7 +11,7 @@ public sealed class FaultCodesController(FaultCodeCatalogue catalogue) : Control
     /// <summary>Lists fault codes, optionally filtered.</summary>
     /// <param name="system">Powertrain, Body, Chassis or Network.</param>
     /// <param name="severity">Low, Medium, High or Critical.</param>
-    /// <param name="search">Free text matched against code, title and explanation.</param>
+    /// <param name="search">Free text (English or Hebrew) matched against code, title and explanation.</param>
     /// <param name="cancellationToken">Request cancellation.</param>
     [HttpGet]
     public async Task<ActionResult<IReadOnlyList<FaultCode>>> List(

@@ -3,328 +3,513 @@
     "code": "B0028",
     "system": "Body",
     "title": "Right side airbag deployment control fault",
+    "titleHe": "תקלה במעגל ההפעלה של כרית האוויר הצדדית הימנית",
     "plainExplanation": "A fault was detected in the deployment circuit for the right side airbag, so it may not deploy in a crash.",
+    "plainExplanationHe": "זוהתה תקלה במעגל ההפעלה של כרית האוויר הצדדית הימנית, ולכן ייתכן שהיא לא תיפתח בתאונה.",
     "severity": "Critical",
     "commonCauses": [
       "Damaged wiring or connector under the seat",
       "Faulty airbag module",
       "Previous crash repair issue"
     ],
+    "commonCausesHe": [
+      "חיווט או מחבר פגומים מתחת למושב",
+      "יחידת כרית אוויר תקולה",
+      "בעיה מתיקון קודם לאחר תאונה"
+    ],
     "driveAdvice": "Airbag faults are safety-critical; have a qualified technician inspect it before carrying passengers.",
+    "driveAdviceHe": "תקלות כרית אוויר הן קריטיות לבטיחות; יש לבדוק אצל טכנאי מוסמך לפני הסעת נוסעים.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "C0035",
     "system": "Chassis",
     "title": "Left front wheel speed sensor circuit fault",
+    "titleHe": "תקלה במעגל חיישן מהירות הגלגל הקדמי השמאלי",
     "plainExplanation": "The ABS computer is not getting a reliable speed signal from the left front wheel, so ABS and stability control may be disabled.",
+    "plainExplanationHe": "מחשב ה-ABS אינו מקבל אות מהירות אמין מהגלגל הקדמי השמאלי, ולכן מערכות ה-ABS ובקרת היציבות עלולות להיות מנוטרלות.",
     "severity": "High",
     "commonCauses": [
       "Damaged wheel speed sensor or tone ring",
       "Wiring damage near the wheel",
       "Wheel bearing play"
     ],
+    "commonCausesHe": [
+      "חיישן מהירות גלגל או טבעת שיניים פגומים",
+      "נזק לחיווט ליד הגלגל",
+      "חופש במיסב הגלגל"
+    ],
     "driveAdvice": "Normal braking still works, but ABS may not; drive cautiously, especially in the wet.",
+    "driveAdviceHe": "הבלימה הרגילה עדיין עובדת, אך ה-ABS עלול שלא; יש לנהוג בזהירות, במיוחד בכביש רטוב.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "C0265",
     "system": "Chassis",
     "title": "ABS motor relay circuit fault",
+    "titleHe": "תקלה במעגל ממסר מנוע ה-ABS",
     "plainExplanation": "The relay that powers the ABS pump motor is not operating as commanded, so anti-lock braking may be unavailable.",
+    "plainExplanationHe": "הממסר שמפעיל את מנוע משאבת ה-ABS אינו פועל כנדרש, ולכן מערכת מניעת נעילת הגלגלים עלולה שלא להיות זמינה.",
     "severity": "High",
     "commonCauses": [
       "Failed ABS relay",
       "Blown fuse or corroded connection",
       "Faulty ABS module"
     ],
+    "commonCausesHe": [
+      "ממסר ABS תקול",
+      "נתיך שרוף או חיבור מחומצן",
+      "יחידת ABS תקולה"
+    ],
     "driveAdvice": "Drive cautiously and have the braking system inspected promptly.",
+    "driveAdviceHe": "יש לנהוג בזהירות ולבדוק את מערכת הבלמים בהקדם.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0011",
     "system": "Powertrain",
     "title": "\"A\" camshaft position timing over-advanced or system performance (bank 1)",
+    "titleHe": "תזמון גל הזיזים \"A\" מקודם מדי או תקלת ביצועי מערכת (גדה 1)",
     "plainExplanation": "The intake camshaft on bank 1 is timed further advanced than commanded, or the variable valve timing system is not responding as expected.",
+    "plainExplanationHe": "גל הזיזים של היניקה בגדה 1 מקודם יותר ממה שצווה, או שמערכת תזמון השסתומים המשתנה אינה מגיבה כמצופה.",
     "severity": "Medium",
     "commonCauses": [
       "Low or dirty engine oil affecting the VVT actuator",
       "Faulty oil control valve",
       "Timing chain wear or incorrect timing"
     ],
+    "commonCausesHe": [
+      "שמן מנוע נמוך או מלוכלך המשפיע על מפעיל ה-VVT",
+      "שסתום בקרת שמן תקול",
+      "בלאי בשרשרת התזמון או תזמון שגוי"
+    ],
     "driveAdvice": "Check the oil level first and drive gently; get it diagnosed promptly, as valve timing affects power and emissions.",
+    "driveAdviceHe": "יש לבדוק קודם את מפלס השמן ולנהוג בעדינות; יש לאבחן בהקדם, כי תזמון השסתומים משפיע על הכוח ועל פליטת המזהמים.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0101",
     "system": "Powertrain",
     "title": "Mass air flow sensor range/performance",
+    "titleHe": "טווח/ביצועי חיישן זרימת אוויר (MAF)",
     "plainExplanation": "The engine computer is getting air-flow readings that do not match what it expects for the current speed and load.",
+    "plainExplanationHe": "מחשב המנוע מקבל קריאות זרימת אוויר שאינן תואמות את הצפוי לפי המהירות והעומס הנוכחיים.",
     "severity": "Medium",
     "commonCauses": [
       "Dirty or failing mass air flow sensor",
       "Air leak after the sensor",
       "Clogged air filter"
     ],
+    "commonCausesHe": [
+      "חיישן זרימת אוויר מלוכלך או תקול",
+      "דליפת אוויר אחרי החיישן",
+      "מסנן אוויר סתום"
+    ],
     "driveAdvice": "Usually safe to drive gently to a garage; expect rough idling or higher fuel use.",
+    "driveAdviceHe": "בדרך כלל בטוח לנהוג בעדינות למוסך; צפו לסרק גס או לצריכת דלק גבוהה יותר.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0102",
     "system": "Powertrain",
     "title": "Mass air flow sensor circuit low input",
+    "titleHe": "אות נמוך במעגל חיישן זרימת האוויר (MAF)",
     "plainExplanation": "The mass air flow sensor is reporting far less air entering the engine than is plausible, so fuelling calculations are based on bad data.",
+    "plainExplanationHe": "חיישן זרימת האוויר מדווח על כמות אוויר קטנה בהרבה מהסביר הנכנסת למנוע, ולכן חישובי הדלק מבוססים על נתונים שגויים.",
     "severity": "Medium",
     "commonCauses": [
       "Disconnected or damaged sensor connector",
       "Failed mass air flow sensor",
       "Wiring short or open circuit"
     ],
+    "commonCausesHe": [
+      "מחבר חיישן מנותק או פגום",
+      "חיישן זרימת אוויר תקול",
+      "קצר או נתק בחיווט"
+    ],
     "driveAdvice": "Usually safe to drive gently to a garage; expect poor running, stalling or higher fuel use.",
+    "driveAdviceHe": "בדרך כלל בטוח לנהוג בעדינות למוסך; צפו לפעולה לקויה, כיבוי מנוע או צריכת דלק גבוהה יותר.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0113",
     "system": "Powertrain",
     "title": "Intake air temperature sensor high input",
+    "titleHe": "אות גבוה מחיישן טמפרטורת אוויר היניקה",
     "plainExplanation": "The sensor that measures incoming air temperature is reporting an implausibly cold reading, which skews the fuel mixture.",
+    "plainExplanationHe": "החיישן שמודד את טמפרטורת האוויר הנכנס מדווח על קריאה קרה בצורה לא סבירה, מה שמשבש את תערובת הדלק.",
     "severity": "Low",
     "commonCauses": [
       "Disconnected or damaged sensor",
       "Wiring fault",
       "Sensor failure"
     ],
+    "commonCausesHe": [
+      "חיישן מנותק או פגום",
+      "תקלת חיווט",
+      "חיישן תקול"
+    ],
     "driveAdvice": "Safe to drive; book a check soon, as fuel economy and emissions suffer.",
+    "driveAdviceHe": "בטוח לנהוג; יש לקבוע בדיקה בקרוב, כי צריכת הדלק ופליטת המזהמים נפגעות.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0118",
     "system": "Powertrain",
     "title": "Engine coolant temperature sensor circuit high input",
+    "titleHe": "אות גבוה במעגל חיישן טמפרטורת נוזל הקירור",
     "plainExplanation": "The coolant temperature sensor is reporting an implausibly cold engine, so the computer may over-fuel and run the cooling fans incorrectly.",
+    "plainExplanationHe": "חיישן טמפרטורת נוזל הקירור מדווח על מנוע קר בצורה לא סבירה, ולכן המחשב עלול להעשיר את התערובת ולהפעיל את מאווררי הקירור בצורה שגויה.",
     "severity": "Medium",
     "commonCauses": [
       "Disconnected or damaged sensor",
       "Wiring fault",
       "Failed coolant temperature sensor"
     ],
+    "commonCausesHe": [
+      "חיישן מנותק או פגום",
+      "תקלת חיווט",
+      "חיישן טמפרטורת נוזל קירור תקול"
+    ],
     "driveAdvice": "Drive cautiously and watch the temperature gauge; a wrong reading can hide real overheating.",
+    "driveAdviceHe": "יש לנהוג בזהירות ולעקוב אחר מד הטמפרטורה; קריאה שגויה עלולה להסתיר התחממות אמיתית.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0128",
     "system": "Powertrain",
     "title": "Coolant temperature below thermostat regulating temperature",
+    "titleHe": "טמפרטורת נוזל הקירור מתחת לטמפרטורת ויסות התרמוסטט",
     "plainExplanation": "The engine is warming up too slowly or running cooler than it should, most often because the thermostat is stuck open.",
+    "plainExplanationHe": "המנוע מתחמם לאט מדי או פועל קר מהנדרש, לרוב כי התרמוסטט תקוע במצב פתוח.",
     "severity": "Medium",
     "commonCauses": [
       "Thermostat stuck open",
       "Low coolant level",
       "Faulty coolant temperature sensor"
     ],
+    "commonCausesHe": [
+      "תרמוסטט תקוע פתוח",
+      "מפלס נוזל קירור נמוך",
+      "חיישן טמפרטורת נוזל קירור תקול"
+    ],
     "driveAdvice": "Safe for short trips; fix soon to avoid extra fuel use and cabin heating problems.",
+    "driveAdviceHe": "בטוח לנסיעות קצרות; יש לתקן בקרוב כדי למנוע צריכת דלק עודפת ובעיות חימום בתא הנוסעים.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0131",
     "system": "Powertrain",
     "title": "Oxygen sensor low voltage (bank 1, sensor 1)",
+    "titleHe": "מתח נמוך בחיישן החמצן (גדה 1, חיישן 1)",
     "plainExplanation": "The upstream oxygen sensor is reporting a lean exhaust mixture or is no longer responding properly.",
+    "plainExplanationHe": "חיישן החמצן הקדמי מדווח על תערובת פליטה ענייה או שאינו מגיב כראוי עוד.",
     "severity": "Medium",
     "commonCauses": [
       "Ageing oxygen sensor",
       "Exhaust leak before the sensor",
       "Fuel delivery problem"
     ],
+    "commonCausesHe": [
+      "חיישן חמצן מזדקן",
+      "דליפת פליטה לפני החיישן",
+      "בעיית אספקת דלק"
+    ],
     "driveAdvice": "Safe to drive to a garage; a lean mixture can damage the catalytic converter over time.",
+    "driveAdviceHe": "בטוח לנהוג למוסך; תערובת ענייה עלולה לפגוע בממיר הקטליטי לאורך זמן.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0135",
     "system": "Powertrain",
     "title": "Oxygen sensor heater circuit malfunction (bank 1, sensor 1)",
+    "titleHe": "תקלה במעגל החימום של חיישן החמצן (גדה 1, חיישן 1)",
     "plainExplanation": "The heater that brings the upstream oxygen sensor on bank 1 up to temperature quickly has a circuit fault, delaying accurate fuel control after a cold start.",
+    "plainExplanationHe": "המחמם שמביא את חיישן החמצן הקדמי בגדה 1 לטמפרטורת עבודה במהירות סובל מתקלת מעגל, מה שמעכב בקרת דלק מדויקת לאחר התנעה קרה.",
     "severity": "Low",
     "commonCauses": [
       "Failed heater element in the oxygen sensor",
       "Blown fuse or wiring fault",
       "Corroded connector"
     ],
+    "commonCausesHe": [
+      "גוף חימום תקול בחיישן החמצן",
+      "נתיך שרוף או תקלת חיווט",
+      "מחבר מחומצן"
+    ],
     "driveAdvice": "Safe to drive; book a repair soon, as cold-start emissions and fuel economy suffer.",
+    "driveAdviceHe": "בטוח לנהוג; יש לקבוע תיקון בקרוב, כי פליטת המזהמים בהתנעה קרה וצריכת הדלק נפגעות.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0171",
     "system": "Powertrain",
     "title": "System too lean (bank 1)",
+    "titleHe": "המערכת ענייה מדי (גדה 1)",
     "plainExplanation": "The engine is getting too much air or too little fuel on bank 1, so the computer has reached the limit of its correction.",
+    "plainExplanationHe": "המנוע מקבל יותר מדי אוויר או מעט מדי דלק בגדה 1, והמחשב הגיע לגבול התיקון שלו.",
     "severity": "Medium",
     "commonCauses": [
       "Vacuum or intake air leak",
       "Weak fuel pump or clogged filter",
       "Dirty mass air flow sensor"
     ],
+    "commonCausesHe": [
+      "דליפת ואקום או אוויר יניקה",
+      "משאבת דלק חלשה או מסנן סתום",
+      "חיישן זרימת אוויר מלוכלך"
+    ],
     "driveAdvice": "Drive gently and get it checked promptly; prolonged lean running can harm the engine.",
+    "driveAdviceHe": "יש לנהוג בעדינות ולבדוק בהקדם; פעולה ענייה ממושכת עלולה לפגוע במנוע.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0172",
     "system": "Powertrain",
     "title": "System too rich (bank 1)",
+    "titleHe": "המערכת עשירה מדי (גדה 1)",
     "plainExplanation": "The engine is getting too much fuel or too little air on bank 1.",
+    "plainExplanationHe": "המנוע מקבל יותר מדי דלק או מעט מדי אוויר בגדה 1.",
     "severity": "Medium",
     "commonCauses": [
       "Leaking fuel injector",
       "Faulty fuel pressure regulator",
       "Dirty air filter or mass air flow sensor"
     ],
+    "commonCausesHe": [
+      "מזרק דלק דולף",
+      "ווסת לחץ דלק תקול",
+      "מסנן אוויר או חיישן זרימת אוויר מלוכלך"
+    ],
     "driveAdvice": "Safe for a short drive to a garage; watch for fuel smell or black exhaust smoke.",
+    "driveAdviceHe": "בטוח לנסיעה קצרה למוסך; יש לשים לב לריח דלק או לעשן שחור מהמפלט.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0201",
     "system": "Powertrain",
     "title": "Injector circuit/open — cylinder 1",
+    "titleHe": "מעגל מזרק פתוח — צילינדר 1",
     "plainExplanation": "There is an electrical fault in the fuel injector circuit for cylinder 1, so that cylinder may receive no fuel.",
+    "plainExplanationHe": "יש תקלה חשמלית במעגל מזרק הדלק של צילינדר 1, ולכן הצילינדר עלול שלא לקבל דלק.",
     "severity": "High",
     "commonCauses": [
       "Failed fuel injector",
       "Damaged injector wiring or connector",
       "Driver fault in the engine computer"
     ],
+    "commonCausesHe": [
+      "מזרק דלק תקול",
+      "חיווט או מחבר מזרק פגומים",
+      "תקלת דרייבר במחשב המנוע"
+    ],
     "driveAdvice": "Drive only briefly and gently; a dead cylinder causes misfire-like running and can damage the catalytic converter.",
+    "driveAdviceHe": "יש לנהוג רק זמן קצר ובעדינות; צילינדר מת גורם לפעולה דמוית החטאת הצתה ועלול לפגוע בממיר הקטליטי.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0300",
     "system": "Powertrain",
     "title": "Random/multiple cylinder misfire detected",
+    "titleHe": "זוהתה החטאת הצתה אקראית/במספר צילינדרים",
     "plainExplanation": "One or more cylinders are misfiring at random rather than one cylinder consistently, so combustion is uneven.",
+    "plainExplanationHe": "צילינדר אחד או יותר מחטיאים הצתה באופן אקראי ולא צילינדר אחד באופן קבוע, ולכן הבעירה אינה אחידה.",
     "severity": "High",
     "commonCauses": [
       "Worn spark plugs or ignition coils",
       "Fuel delivery problem",
       "Vacuum leak or low compression"
     ],
+    "commonCausesHe": [
+      "מצתים או סלילי הצתה שחוקים",
+      "בעיית אספקת דלק",
+      "דליפת ואקום או דחיסה נמוכה"
+    ],
     "driveAdvice": "Avoid high load and long drives; a flashing check-engine light means slow down and stop safely.",
+    "driveAdviceHe": "יש להימנע מעומס גבוה ומנסיעות ארוכות; נורת מנוע מהבהבת פירושה להאט ולעצור בבטחה.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0301",
     "system": "Powertrain",
     "title": "Cylinder 1 misfire detected",
+    "titleHe": "זוהתה החטאת הצתה בצילינדר 1",
     "plainExplanation": "Cylinder 1 is not firing properly, so the engine runs unevenly and loses power.",
+    "plainExplanationHe": "צילינדר 1 אינו מצית כראוי, ולכן המנוע פועל בצורה לא אחידה ומאבד כוח.",
     "severity": "High",
     "commonCauses": [
       "Faulty spark plug or ignition coil on cylinder 1",
       "Clogged injector",
       "Low compression"
     ],
+    "commonCausesHe": [
+      "מצת או סליל הצתה תקולים בצילינדר 1",
+      "מזרק סתום",
+      "דחיסה נמוכה"
+    ],
     "driveAdvice": "Drive gently and briefly only; unburnt fuel can overheat the catalytic converter.",
+    "driveAdviceHe": "יש לנהוג בעדינות ולזמן קצר בלבד; דלק שלא נשרף עלול לחמם יתר על המידה את הממיר הקטליטי.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0302",
     "system": "Powertrain",
     "title": "Cylinder 2 misfire detected",
+    "titleHe": "זוהתה החטאת הצתה בצילינדר 2",
     "plainExplanation": "Cylinder 2 is not firing properly, so the engine runs unevenly and loses power.",
+    "plainExplanationHe": "צילינדר 2 אינו מצית כראוי, ולכן המנוע פועל בצורה לא אחידה ומאבד כוח.",
     "severity": "High",
     "commonCauses": [
       "Faulty spark plug or ignition coil on cylinder 2",
       "Clogged injector",
       "Low compression"
     ],
+    "commonCausesHe": [
+      "מצת או סליל הצתה תקולים בצילינדר 2",
+      "מזרק סתום",
+      "דחיסה נמוכה"
+    ],
     "driveAdvice": "Drive gently and briefly only; unburnt fuel can overheat the catalytic converter.",
+    "driveAdviceHe": "יש לנהוג בעדינות ולזמן קצר בלבד; דלק שלא נשרף עלול לחמם יתר על המידה את הממיר הקטליטי.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0325",
     "system": "Powertrain",
     "title": "Knock sensor circuit malfunction",
+    "titleHe": "תקלה במעגל חיישן הנקישות",
     "plainExplanation": "The sensor that listens for engine knock is not reporting, so the computer cannot protect the engine by retarding timing.",
+    "plainExplanationHe": "החיישן שמקשיב לנקישות מנוע אינו מדווח, ולכן המחשב אינו יכול להגן על המנוע על ידי איחור התזמון.",
     "severity": "Medium",
     "commonCauses": [
       "Failed knock sensor",
       "Damaged wiring or connector"
     ],
+    "commonCausesHe": [
+      "חיישן נקישות תקול",
+      "חיווט או מחבר פגומים"
+    ],
     "driveAdvice": "Avoid hard acceleration until repaired; normal gentle driving is usually fine.",
+    "driveAdviceHe": "יש להימנע מהאצה חזקה עד לתיקון; נהיגה עדינה רגילה בדרך כלל בסדר.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0335",
     "system": "Powertrain",
     "title": "Crankshaft position sensor circuit malfunction",
+    "titleHe": "תקלה במעגל חיישן מיקום גל הארכובה",
     "plainExplanation": "The computer is not receiving a reliable crankshaft position signal, which it needs to time fuel and spark.",
+    "plainExplanationHe": "המחשב אינו מקבל אות מיקום גל ארכובה אמין, שהוא זקוק לו לתזמון הדלק וההצתה.",
     "severity": "Critical",
     "commonCauses": [
       "Failed crankshaft position sensor",
       "Damaged wiring",
       "Reluctor ring problem"
     ],
+    "commonCausesHe": [
+      "חיישן מיקום גל ארכובה תקול",
+      "חיווט פגום",
+      "בעיה בטבעת השיניים"
+    ],
     "driveAdvice": "The engine may stall or refuse to start; do not rely on the car until this is fixed.",
+    "driveAdviceHe": "המנוע עלול להיכבות או לא להתניע; אין להסתמך על הרכב עד לתיקון.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0340",
     "system": "Powertrain",
     "title": "Camshaft position sensor circuit malfunction",
+    "titleHe": "תקלה במעגל חיישן מיקום גל הזיזים",
     "plainExplanation": "The camshaft position signal is missing or implausible, so valve timing and injection sequencing are degraded.",
+    "plainExplanationHe": "אות מיקום גל הזיזים חסר או לא סביר, ולכן תזמון השסתומים ורצף ההזרקה נפגעים.",
     "severity": "High",
     "commonCauses": [
       "Failed camshaft position sensor",
       "Timing belt/chain problem",
       "Wiring fault"
     ],
+    "commonCausesHe": [
+      "חיישן מיקום גל זיזים תקול",
+      "בעיית רצועת/שרשרת תזמון",
+      "תקלת חיווט"
+    ],
     "driveAdvice": "Get it checked promptly; hard starting and stalling are common with this code.",
+    "driveAdviceHe": "יש לבדוק בהקדם; התנעה קשה וכיבוי מנוע נפוצים עם קוד זה.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0351",
     "system": "Powertrain",
     "title": "Ignition coil \"A\" primary/secondary circuit",
+    "titleHe": "מעגל ראשוני/משני של סליל הצתה \"A\"",
     "plainExplanation": "The ignition coil circuit for cylinder 1 (coil A) has an electrical fault, so that cylinder may not get a spark.",
+    "plainExplanationHe": "במעגל סליל ההצתה של צילינדר 1 (סליל A) יש תקלה חשמלית, ולכן הצילינדר עלול שלא לקבל ניצוץ.",
     "severity": "High",
     "commonCauses": [
       "Failed ignition coil",
       "Damaged coil wiring or connector",
       "Worn spark plug overloading the coil"
     ],
+    "commonCausesHe": [
+      "סליל הצתה תקול",
+      "חיווט או מחבר סליל פגומים",
+      "מצת שחוק המעמיס על הסליל"
+    ],
     "driveAdvice": "Drive gently and briefly only; misfiring can overheat the catalytic converter.",
+    "driveAdviceHe": "יש לנהוג בעדינות ולזמן קצר בלבד; החטאת הצתה עלולה לחמם יתר על המידה את הממיר הקטליטי.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0401",
     "system": "Powertrain",
     "title": "Exhaust gas recirculation flow insufficient",
+    "titleHe": "זרימת מחזור גזי פליטה (EGR) לא מספקת",
     "plainExplanation": "Less exhaust gas is being recirculated than the computer commanded, which raises combustion temperatures and emissions.",
+    "plainExplanationHe": "פחות גזי פליטה ממוחזרים ממה שהמחשב ציווה, מה שמעלה את טמפרטורת הבעירה ואת פליטת המזהמים.",
     "severity": "Low",
     "commonCauses": [
       "Carbon-clogged EGR passages",
       "Stuck EGR valve",
       "Faulty EGR position sensor"
     ],
+    "commonCausesHe": [
+      "מעברי EGR סתומים בפיח",
+      "שסתום EGR תקוע",
+      "חיישן מיקום EGR תקול"
+    ],
     "driveAdvice": "Safe to drive; schedule a repair, as emissions will fail inspection in many places.",
+    "driveAdviceHe": "בטוח לנהוג; יש לקבוע תיקון, כי פליטת המזהמים תיכשל בטסט במקומות רבים.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0410",
     "system": "Powertrain",
     "title": "Secondary air injection system malfunction",
+    "titleHe": "תקלה במערכת הזרקת האוויר המשנית",
     "plainExplanation": "The system that pumps extra air into the exhaust on cold starts to cut emissions is not working as commanded.",
+    "plainExplanationHe": "המערכת שמזרימה אוויר נוסף לפליטה בהתנעות קרות כדי להפחית מזהמים אינה פועלת כנדרש.",
     "severity": "Low",
     "commonCauses": [
       "Failed secondary air pump",
       "Stuck air injection valve",
       "Vacuum hose or wiring fault"
     ],
+    "commonCausesHe": [
+      "משאבת אוויר משנית תקולה",
+      "שסתום הזרקת אוויר תקוע",
+      "תקלת צינור ואקום או חיווט"
+    ],
     "driveAdvice": "Safe to drive; it mainly affects cold-start emissions and inspection results.",
+    "driveAdviceHe": "בטוח לנהוג; זה משפיע בעיקר על פליטת מזהמים בהתנעה קרה ועל תוצאות הטסט.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0420",
     "system": "Powertrain",
     "title": "Catalyst system efficiency below threshold (bank 1)",
+    "titleHe": "יעילות מערכת הממיר הקטליטי מתחת לסף (גדה 1)",
     "plainExplanation": "The catalytic converter on bank 1 is no longer cleaning the exhaust as effectively as it should.",
+    "plainExplanationHe": "הממיר הקטליטי בגדה 1 אינו מנקה את גזי הפליטה ביעילות הנדרשת עוד.",
     "severity": "Medium",
     "commonCauses": [
       "Ageing catalytic converter",
@@ -332,14 +517,23 @@
       "Faulty downstream oxygen sensor",
       "Long-running misfire or rich mixture"
     ],
+    "commonCausesHe": [
+      "ממיר קטליטי מזדקן",
+      "דליפת פליטה",
+      "חיישן חמצן אחורי תקול",
+      "החטאת הצתה או תערובת עשירה ממושכת"
+    ],
     "driveAdvice": "Safe to drive short-term; fix the root cause first, or a new converter will fail the same way.",
+    "driveAdviceHe": "בטוח לנהוג לטווח קצר; יש לתקן קודם את שורש הבעיה, אחרת ממיר חדש ייכשל באותו אופן.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0430",
     "system": "Powertrain",
     "title": "Catalyst system efficiency below threshold (bank 2)",
+    "titleHe": "יעילות מערכת הממיר הקטליטי מתחת לסף (גדה 2)",
     "plainExplanation": "The catalytic converter on bank 2 is no longer cleaning the exhaust as effectively as it should.",
+    "plainExplanationHe": "הממיר הקטליטי בגדה 2 אינו מנקה את גזי הפליטה ביעילות הנדרשת עוד.",
     "severity": "Medium",
     "commonCauses": [
       "Ageing catalytic converter",
@@ -347,217 +541,344 @@
       "Faulty downstream oxygen sensor",
       "Long-running misfire or rich mixture"
     ],
+    "commonCausesHe": [
+      "ממיר קטליטי מזדקן",
+      "דליפת פליטה",
+      "חיישן חמצן אחורי תקול",
+      "החטאת הצתה או תערובת עשירה ממושכת"
+    ],
     "driveAdvice": "Safe to drive short-term; fix the root cause first, or a new converter will fail the same way.",
+    "driveAdviceHe": "בטוח לנהוג לטווח קצר; יש לתקן קודם את שורש הבעיה, אחרת ממיר חדש ייכשל באותו אופן.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0442",
     "system": "Powertrain",
     "title": "Evaporative emission system leak detected (small leak)",
+    "titleHe": "זוהתה דליפה במערכת אידוי הדלק (דליפה קטנה)",
     "plainExplanation": "A small leak was detected in the fuel vapour recovery system that keeps petrol fumes out of the air.",
+    "plainExplanationHe": "זוהתה דליפה קטנה במערכת מחזור אדי הדלק שמונעת מאדי בנזין לצאת לאוויר.",
     "severity": "Low",
     "commonCauses": [
       "Loose or damaged fuel cap",
       "Cracked vapour hose",
       "Faulty purge or vent valve"
     ],
+    "commonCausesHe": [
+      "מכסה דלק רופף או פגום",
+      "צינור אדים סדוק",
+      "שסתום טיהור או אוורור תקול"
+    ],
     "driveAdvice": "Check the fuel cap first — tighten it and see if the light clears after a few trips.",
+    "driveAdviceHe": "יש לבדוק קודם את מכסה הדלק — להדק אותו ולראות אם הנורה נכבית לאחר כמה נסיעות.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0446",
     "system": "Powertrain",
     "title": "Evaporative emission system vent control circuit malfunction",
+    "titleHe": "תקלה במעגל בקרת האוורור של מערכת אידוי הדלק",
     "plainExplanation": "The vent valve circuit in the fuel vapour recovery system has a fault, so the system cannot seal or vent as commanded.",
+    "plainExplanationHe": "במעגל שסתום האוורור במערכת מחזור אדי הדלק יש תקלה, ולכן המערכת אינה יכולה להיאטם או להתאוורר כנדרש.",
     "severity": "Low",
     "commonCauses": [
       "Failed vent valve or solenoid",
       "Damaged wiring near the fuel tank",
       "Blocked vent hose or filter"
     ],
+    "commonCausesHe": [
+      "שסתום אוורור או סולנואיד תקול",
+      "חיווט פגום ליד מכל הדלק",
+      "צינור אוורור או מסנן חסומים"
+    ],
     "driveAdvice": "Safe to drive; schedule a repair, as the fault will fail emissions inspection in many places.",
+    "driveAdviceHe": "בטוח לנהוג; יש לקבוע תיקון, כי התקלה תיכשל בבדיקת פליטת מזהמים במקומות רבים.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0455",
     "system": "Powertrain",
     "title": "Evaporative emission system leak detected (large leak)",
+    "titleHe": "זוהתה דליפה במערכת אידוי הדלק (דליפה גדולה)",
     "plainExplanation": "A large leak was detected in the fuel vapour recovery system.",
+    "plainExplanationHe": "זוהתה דליפה גדולה במערכת מחזור אדי הדלק.",
     "severity": "Medium",
     "commonCauses": [
       "Missing or badly seated fuel cap",
       "Disconnected vapour hose",
       "Failed vent valve"
     ],
+    "commonCausesHe": [
+      "מכסה דלק חסר או לא יושב כראוי",
+      "צינור אדים מנותק",
+      "שסתום אוורור תקול"
+    ],
     "driveAdvice": "Check the fuel cap; if you smell fuel strongly, do not drive and get help.",
+    "driveAdviceHe": "יש לבדוק את מכסה הדלק; אם מריחים דלק בחוזקה, אין לנהוג ויש להזעיק עזרה.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0500",
     "system": "Powertrain",
     "title": "Vehicle speed sensor malfunction",
+    "titleHe": "תקלה בחיישן מהירות הרכב",
     "plainExplanation": "The computer is not getting a reliable road-speed signal, which can affect the speedometer, cruise control and automatic shift timing.",
+    "plainExplanationHe": "המחשב אינו מקבל אות מהירות כביש אמין, מה שעלול להשפיע על מד המהירות, בקרת השיוט ותזמון ההחלפות האוטומטיות.",
     "severity": "Medium",
     "commonCauses": [
       "Failed vehicle speed sensor",
       "Damaged sensor wiring",
       "Faulty instrument cluster or ABS signal"
     ],
+    "commonCausesHe": [
+      "חיישן מהירות רכב תקול",
+      "חיווט חיישן פגום",
+      "לוח מחוונים או אות ABS תקול"
+    ],
     "driveAdvice": "Drive cautiously — the speedometer may read wrong — and get it checked soon.",
+    "driveAdviceHe": "יש לנהוג בזהירות — מד המהירות עלול להראות שגוי — ולבדוק בקרוב.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0507",
     "system": "Powertrain",
     "title": "Idle air control system RPM higher than expected",
+    "titleHe": "סל\"ד מערכת בקרת אוויר הסרק גבוה מהצפוי",
     "plainExplanation": "The engine idles faster than commanded, suggesting extra air is entering or the idle control is stuck.",
+    "plainExplanationHe": "המנוע בסרק מהיר מהנדרש, מה שמרמז על אוויר נוסף שנכנס או על בקרת סרק תקועה.",
     "severity": "Low",
     "commonCauses": [
       "Vacuum leak",
       "Dirty or stuck throttle body",
       "Faulty idle air control valve"
     ],
+    "commonCausesHe": [
+      "דליפת ואקום",
+      "מצערת מלוכלכת או תקועה",
+      "שסתום בקרת אוויר סרק תקול"
+    ],
     "driveAdvice": "Safe to drive; a high idle wastes fuel and makes low-speed control jerky.",
+    "driveAdviceHe": "בטוח לנהוג; סרק גבוה מבזבז דלק ומקשה על שליטה במהירות נמוכה.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0562",
     "system": "Powertrain",
     "title": "System voltage low",
+    "titleHe": "מתח מערכת נמוך",
     "plainExplanation": "The charging system voltage dropped below the expected range, so electrical systems may behave unpredictably.",
+    "plainExplanationHe": "מתח מערכת הטעינה ירד מתחת לטווח הצפוי, ולכן מערכות חשמליות עלולות להתנהג בצורה לא צפויה.",
     "severity": "High",
     "commonCauses": [
       "Failing alternator",
       "Weak or dead battery",
       "Corroded battery terminals or grounds"
     ],
+    "commonCausesHe": [
+      "אלטרנטור כושל",
+      "מצבר חלש או מת",
+      "הדקי מצבר או הארקות מחומצנים"
+    ],
     "driveAdvice": "The car may stall once the battery drains; drive directly to a garage or call for help.",
+    "driveAdviceHe": "הרכב עלול להיכבות כשהמצבר יתרוקן; יש לנסוע ישירות למוסך או להזעיק עזרה.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0606",
     "system": "Powertrain",
     "title": "Engine control module processor fault",
+    "titleHe": "תקלת מעבד ביחידת בקרת המנוע",
     "plainExplanation": "The engine computer detected an internal fault in its own processing, which can cause unpredictable behaviour.",
+    "plainExplanationHe": "מחשב המנוע זיהה תקלה פנימית בעיבוד שלו, מה שעלול לגרום להתנהגות לא צפויה.",
     "severity": "Critical",
     "commonCauses": [
       "Internal ECU failure",
       "Low or unstable supply voltage",
       "Software fault"
     ],
+    "commonCausesHe": [
+      "כשל פנימי במחשב המנוע",
+      "מתח אספקה נמוך או לא יציב",
+      "תקלת תוכנה"
+    ],
     "driveAdvice": "Do not rely on the car; have it towed or checked before driving further.",
+    "driveAdviceHe": "אין להסתמך על הרכב; יש לגרור או לבדוק לפני המשך נהיגה.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0700",
     "system": "Powertrain",
     "title": "Transmission control system malfunction",
+    "titleHe": "תקלה במערכת בקרת תיבת ההילוכים",
     "plainExplanation": "The transmission computer has stored a fault of its own and is asking the engine computer to turn on the warning light.",
+    "plainExplanationHe": "מחשב תיבת ההילוכים שמר תקלה משלו ומבקש ממחשב המנוע להדליק את נורת האזהרה.",
     "severity": "High",
     "commonCauses": [
       "A transmission-specific fault code is stored alongside",
       "Low transmission fluid",
       "Solenoid or sensor failure"
     ],
+    "commonCausesHe": [
+      "קוד תקלה ייעודי של תיבת ההילוכים שמור לצדו",
+      "נוזל תיבת הילוכים נמוך",
+      "כשל סולנואיד או חיישן"
+    ],
     "driveAdvice": "Read the transmission codes for the real cause; avoid long or loaded drives until then.",
+    "driveAdviceHe": "יש לקרוא את קודי תיבת ההילוכים כדי למצוא את הסיבה האמיתית; יש להימנע מנסיעות ארוכות או בעומס עד אז.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0715",
     "system": "Powertrain",
     "title": "Input/turbine speed sensor circuit malfunction",
+    "titleHe": "תקלה במעגל חיישן מהירות הכניסה/טורבינה",
     "plainExplanation": "The transmission input speed signal is missing or implausible, so shift timing cannot be calculated properly.",
+    "plainExplanationHe": "אות מהירות הכניסה של תיבת ההילוכים חסר או לא סביר, ולכן לא ניתן לחשב כראוי את תזמון ההחלפות.",
     "severity": "High",
     "commonCauses": [
       "Failed input speed sensor",
       "Damaged wiring",
       "Internal transmission problem"
     ],
+    "commonCausesHe": [
+      "חיישן מהירות כניסה תקול",
+      "חיווט פגום",
+      "בעיה פנימית בתיבת ההילוכים"
+    ],
     "driveAdvice": "Expect harsh or delayed shifts; drive gently to a garage.",
+    "driveAdviceHe": "צפו להחלפות קשות או מושהות; יש לנהוג בעדינות למוסך.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0720",
     "system": "Powertrain",
     "title": "Output speed sensor circuit malfunction",
+    "titleHe": "תקלה במעגל חיישן מהירות היציאה",
     "plainExplanation": "The transmission output speed signal is missing or implausible, so shift timing and speedometer readings may be wrong.",
+    "plainExplanationHe": "אות מהירות היציאה של תיבת ההילוכים חסר או לא סביר, ולכן תזמון ההחלפות וקריאות מד המהירות עלולים להיות שגויים.",
     "severity": "High",
     "commonCauses": [
       "Failed output speed sensor",
       "Damaged wiring",
       "Internal transmission problem"
     ],
+    "commonCausesHe": [
+      "חיישן מהירות יציאה תקול",
+      "חיווט פגום",
+      "בעיה פנימית בתיבת ההילוכים"
+    ],
     "driveAdvice": "Expect harsh or delayed shifts; drive gently to a garage.",
+    "driveAdviceHe": "צפו להחלפות קשות או מושהות; יש לנהוג בעדינות למוסך.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0730",
     "system": "Powertrain",
     "title": "Incorrect gear ratio",
+    "titleHe": "יחס הילוך שגוי",
     "plainExplanation": "The transmission is not achieving the gear ratio it was commanded to, which can mean slipping clutches or a hydraulic fault.",
+    "plainExplanationHe": "תיבת ההילוכים אינה משיגה את יחס ההילוך שצווה לה, מה שעלול להעיד על מצמדים מחליקים או תקלה הידראולית.",
     "severity": "High",
     "commonCauses": [
       "Low or degraded transmission fluid",
       "Failing shift solenoid",
       "Internal clutch wear"
     ],
+    "commonCausesHe": [
+      "נוזל תיבת הילוכים נמוך או ירוד",
+      "סולנואיד החלפה כושל",
+      "בלאי מצמד פנימי"
+    ],
     "driveAdvice": "Avoid long or loaded drives; continued slipping can destroy the transmission.",
+    "driveAdviceHe": "יש להימנע מנסיעות ארוכות או בעומס; החלקה מתמשכת עלולה להרוס את תיבת ההילוכים.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "P0740",
     "system": "Powertrain",
     "title": "Torque converter clutch circuit malfunction",
+    "titleHe": "תקלה במעגל מצמד ממיר המומנט",
     "plainExplanation": "The lock-up clutch inside the torque converter is not engaging as commanded, so cruising revs and fuel use rise.",
+    "plainExplanationHe": "מצמד הנעילה בתוך ממיר המומנט אינו משתלב כנדרש, ולכן הסל\"ד בשיוט וצריכת הדלק עולים.",
     "severity": "Medium",
     "commonCauses": [
       "Failed torque converter clutch solenoid",
       "Wiring fault",
       "Low transmission fluid"
     ],
+    "commonCausesHe": [
+      "סולנואיד מצמד ממיר מומנט תקול",
+      "תקלת חיווט",
+      "נוזל תיבת הילוכים נמוך"
+    ],
     "driveAdvice": "Usually safe for a short drive; book a transmission check before a long motorway trip.",
+    "driveAdviceHe": "בדרך כלל בטוח לנסיעה קצרה; יש לקבוע בדיקת תיבת הילוכים לפני נסיעה ארוכה בכביש מהיר.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "U0100",
     "system": "Network",
     "title": "Lost communication with engine control module",
+    "titleHe": "אבד הקשר עם יחידת בקרת המנוע",
     "plainExplanation": "Other modules have stopped hearing from the engine computer on the vehicle network, which usually points to power, ground or bus wiring.",
+    "plainExplanationHe": "יחידות אחרות הפסיקו לשמוע ממחשב המנוע ברשת הרכב, מה שמצביע בדרך כלל על תקלת מתח, הארקה או חיווט אפיק.",
     "severity": "Critical",
     "commonCauses": [
       "ECU power or ground fault",
       "CAN bus wiring damage",
       "Failed ECU"
     ],
+    "commonCausesHe": [
+      "תקלת מתח או הארקה של מחשב המנוע",
+      "נזק לחיווט אפיק ה-CAN",
+      "מחשב מנוע תקול"
+    ],
     "driveAdvice": "The car may not start or may stall; this needs professional diagnosis.",
+    "driveAdviceHe": "הרכב עלול שלא להתניע או להיכבות; זה דורש אבחון מקצועי.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "U0101",
     "system": "Network",
     "title": "Lost communication with transmission control module",
+    "titleHe": "אבד הקשר עם יחידת בקרת תיבת ההילוכים",
     "plainExplanation": "Other modules have stopped hearing from the transmission computer on the vehicle network, which usually points to power, ground or bus wiring.",
+    "plainExplanationHe": "יחידות אחרות הפסיקו לשמוע ממחשב תיבת ההילוכים ברשת הרכב, מה שמצביע בדרך כלל על תקלת מתח, הארקה או חיווט אפיק.",
     "severity": "Critical",
     "commonCauses": [
       "Transmission module power or ground fault",
       "CAN bus wiring damage",
       "Failed transmission control module"
     ],
+    "commonCausesHe": [
+      "תקלת מתח או הארקה של יחידת תיבת ההילוכים",
+      "נזק לחיווט אפיק ה-CAN",
+      "יחידת בקרת תיבת הילוכים תקולה"
+    ],
     "driveAdvice": "The car may be stuck in one gear or refuse to move; this needs professional diagnosis.",
+    "driveAdviceHe": "הרכב עלול להיתקע בהילוך אחד או לסרב לנוע; זה דורש אבחון מקצועי.",
     "source": "SAE J2012 generic DTC definition"
   },
   {
     "code": "U0121",
     "system": "Network",
     "title": "Lost communication with anti-lock brake system module",
+    "titleHe": "אבד הקשר עם יחידת מערכת מניעת נעילת הגלגלים (ABS)",
     "plainExplanation": "The ABS module has stopped communicating on the vehicle network, so ABS and stability functions are likely offline.",
+    "plainExplanationHe": "יחידת ה-ABS הפסיקה לתקשר ברשת הרכב, ולכן פונקציות ה-ABS והיציבות כנראה מנוטרלות.",
     "severity": "High",
     "commonCauses": [
       "ABS module power or ground fault",
       "CAN bus wiring damage",
       "Failed ABS module"
     ],
+    "commonCausesHe": [
+      "תקלת מתח או הארקה של יחידת ה-ABS",
+      "נזק לחיווט אפיק ה-CAN",
+      "יחידת ABS תקולה"
+    ],
     "driveAdvice": "Brakes still work without ABS; drive cautiously and get it inspected.",
+    "driveAdviceHe": "הבלמים עדיין עובדים בלי ABS; יש לנהוג בזהירות ולבדוק.",
     "source": "SAE J2012 generic DTC definition"
   }
 ]

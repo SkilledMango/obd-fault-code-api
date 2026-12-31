@@ -4,7 +4,7 @@ import { ApiError, fetchFaultCodes, fetchSystems, lookupFaultCode } from './api'
 import { FaultCodeDetail } from './components/FaultCodeDetail'
 import { SeverityBadge } from './components/SeverityBadge'
 import { SEVERITIES } from './types'
-import type { FaultCode, Severity } from './types'
+import type { FaultCode, Language, Severity } from './types'
 
 const API_DOWN_MESSAGE =
   'Could not reach the API. Start it with `dotnet run --project backend/ObdFaultCode.Api`, then reload this page.'
@@ -18,6 +18,11 @@ function errorMessage(error: unknown): string {
 }
 
 export default function App() {
+  // Explanation language; every catalogue entry is bilingual. A shared
+  // ?lang=he link opens in Hebrew.
+  const [language, setLanguage] = useState<Language>(() =>
+    new URLSearchParams(window.location.search).get('lang') === 'he' ? 'he' : 'en',
+  )
   const [systems, setSystems] = useState<string[]>([])
   const [system, setSystem] = useState('')
   const [severity, setSeverity] = useState<Severity | ''>('')
@@ -68,6 +73,14 @@ export default function App() {
     return () => controller.abort()
   }, [system, severity, search])
 
+  function chooseLanguage(next: Language) {
+    setLanguage(next)
+    const url = new URL(window.location.href)
+    if (next === 'he') url.searchParams.set('lang', 'he')
+    else url.searchParams.delete('lang')
+    window.history.replaceState(null, '', url)
+  }
+
   function showEntry(entry: FaultCode) {
     setSelected(entry)
     setLookupError(null)
@@ -112,8 +125,28 @@ export default function App() {
         <p>
           Generic OBD-II diagnostic trouble codes explained in plain language — what the code
           means, how urgent it is, the common causes, and whether it is sensible to keep driving.
-          Manufacturer-specific codes are not guessed at.
+          Manufacturer-specific codes are not guessed at. Every explanation is available in
+          English and Hebrew.
         </p>
+        <div className="language-toggle" role="group" aria-label="Explanation language">
+          <button
+            type="button"
+            aria-pressed={language === 'en'}
+            className={language === 'en' ? 'active' : undefined}
+            onClick={() => chooseLanguage('en')}
+          >
+            English
+          </button>
+          <button
+            type="button"
+            aria-pressed={language === 'he'}
+            className={language === 'he' ? 'active' : undefined}
+            onClick={() => chooseLanguage('he')}
+            lang="he"
+          >
+            עברית
+          </button>
+        </div>
       </header>
 
       <form className="lookup" onSubmit={onLookupSubmit}>
@@ -140,7 +173,7 @@ export default function App() {
         </p>
       )}
 
-      <div ref={detailRef}>{selected && <FaultCodeDetail entry={selected} />}</div>
+      <div ref={detailRef}>{selected && <FaultCodeDetail entry={selected} language={language} />}</div>
 
       <section aria-label="Browse the catalogue">
         <h2 className="browse-heading">Browse the catalogue</h2>
@@ -151,7 +184,7 @@ export default function App() {
               id="search-input"
               value={searchInput}
               onChange={(event) => setSearchInput(event.target.value)}
-              placeholder="Code, title or keyword…"
+              placeholder="Code, title or keyword (English or Hebrew)…"
               autoComplete="off"
             />
           </div>
@@ -214,7 +247,13 @@ export default function App() {
                       <span className="result-code">{entry.code}</span>
                       <SeverityBadge severity={entry.severity} />
                     </span>
-                    <span className="result-title">{entry.title}</span>
+                    <span
+                      className="result-title"
+                      dir={language === 'he' ? 'rtl' : undefined}
+                      lang={language}
+                    >
+                      {language === 'he' ? entry.titleHe : entry.title}
+                    </span>
                     <span className="result-system">{entry.system}</span>
                   </button>
                 </li>

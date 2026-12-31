@@ -78,9 +78,15 @@ public sealed class FaultCodeCatalogueTests : IAsyncLifetime
         {
             Assert.Equal(entry.Code, FaultCodeCatalogue.Normalise(entry.Code));
             Assert.False(string.IsNullOrWhiteSpace(entry.Title));
+            Assert.False(string.IsNullOrWhiteSpace(entry.TitleHe));
             Assert.False(string.IsNullOrWhiteSpace(entry.PlainExplanation));
+            Assert.False(string.IsNullOrWhiteSpace(entry.PlainExplanationHe));
             Assert.NotEmpty(entry.CommonCauses);
+            // Hebrew causes mirror the English ones 1:1.
+            Assert.Equal(entry.CommonCauses.Count, entry.CommonCausesHe.Count);
+            Assert.All(entry.CommonCausesHe, c => Assert.False(string.IsNullOrWhiteSpace(c)));
             Assert.False(string.IsNullOrWhiteSpace(entry.DriveAdvice));
+            Assert.False(string.IsNullOrWhiteSpace(entry.DriveAdviceHe));
             Assert.False(string.IsNullOrWhiteSpace(entry.Source));
         });
     }
@@ -100,6 +106,19 @@ public sealed class FaultCodeCatalogueTests : IAsyncLifetime
         var misfires = await _catalogue.SearchAsync(null, null, "MISFIRE");
         Assert.Contains(misfires, c => c.Code == "P0300");
         Assert.Contains(misfires, c => c.Code == "P0301");
+    }
+
+    [Fact]
+    public async Task Search_MatchesHebrewText()
+    {
+        // "הצתה" (ignition) appears in the Hebrew misfire titles/explanations.
+        var results = await _catalogue.SearchAsync(null, null, "הצתה");
+        Assert.Contains(results, c => c.Code == "P0300");
+        Assert.Contains(results, c => c.Code == "P0301");
+
+        var entry = await _catalogue.FindAsync("P0300");
+        Assert.NotNull(entry);
+        Assert.Contains("הצתה", entry.TitleHe);
     }
 
     [Fact]
@@ -172,9 +191,9 @@ public sealed class FaultCodeCatalogueTests : IAsyncLifetime
     [Fact]
     public async Task Seeder_UpgradesDatabaseCreatedBeforeSourceColumn()
     {
-        // A database from the previous release: same table, no Source
-        // column. EnsureCreated alone would leave it broken; the seeder
-        // must add the column and fill it from the seed file.
+        // A database from the first release: same table, no Source or
+        // Hebrew columns. EnsureCreated alone would leave it broken; the
+        // seeder must add the columns and fill them from the seed file.
         await using var connection = new SqliteConnection("Data Source=:memory:");
         await connection.OpenAsync();
         await using (var create = connection.CreateCommand())
@@ -205,5 +224,7 @@ public sealed class FaultCodeCatalogueTests : IAsyncLifetime
         var entry = await catalogue.FindAsync("P0011");
         Assert.NotNull(entry);
         Assert.False(string.IsNullOrWhiteSpace(entry.Source));
+        Assert.False(string.IsNullOrWhiteSpace(entry.TitleHe));
+        Assert.Equal(entry.CommonCauses.Count, entry.CommonCausesHe.Count);
     }
 }

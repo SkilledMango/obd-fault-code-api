@@ -51,7 +51,7 @@ public static class FaultCodeSeeder
         var seed = LoadSeed();
 
         await db.Database.EnsureCreatedAsync(cancellationToken);
-        await EnsureSourceColumnAsync(db, cancellationToken);
+        await EnsureAddedColumnsAsync(db, cancellationToken);
 
         var existing = await db.FaultCodes
             .ToDictionaryAsync(e => e.Code, StringComparer.OrdinalIgnoreCase, cancellationToken);
@@ -80,14 +80,26 @@ public static class FaultCodeSeeder
         return seed.Count;
     }
 
+    // Columns added after the first release, with the SQL default used when
+    // upgrading an existing database. The sync below overwrites the defaults
+    // from the seed file immediately, so they only need to satisfy NOT NULL.
+    private static readonly (string Name, string Default)[] AddedColumns =
+    [
+        ("Source", "''"),
+        ("TitleHe", "''"),
+        ("PlainExplanationHe", "''"),
+        ("CommonCausesHe", "'[]'"),
+        ("DriveAdviceHe", "''"),
+    ];
+
     /// <summary>
     /// EnsureCreated never alters an existing database, so a database
-    /// created before the Source column existed would break every query.
-    /// Add the column if it is missing; the sync below then fills it from
-    /// the seed file. (Still no migrations: this is reference data, and
-    /// this one additive upgrade is the whole schema history so far.)
+    /// created before a column existed would break every query. Add any
+    /// missing columns; the sync below then fills them from the seed file.
+    /// (Still no migrations: this is reference data, and these additive
+    /// upgrades are the whole schema history so far.)
     /// </summary>
-    private static async Task EnsureSourceColumnAsync(
+    private static async Task EnsureAddedColumnsAsync(
         ObdDbContext db, CancellationToken cancellationToken)
     {
         var connection = db.Database.GetDbConnection();
@@ -99,26 +111,30 @@ public static class FaultCodeSeeder
 
         try
         {
-            await using var pragma = connection.CreateCommand();
-            pragma.CommandText = "PRAGMA table_info(FaultCodes);";
-            var hasSource = false;
-            await using (var reader = await pragma.ExecuteReaderAsync(cancellationToken))
+            var existingColumns = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            await using (var pragma = connection.CreateCommand())
             {
+                pragma.CommandText = "PRAGMA table_info(FaultCodes);";
+                await using var reader = await pragma.ExecuteReaderAsync(cancellationToken);
                 while (await reader.ReadAsync(cancellationToken))
                 {
                     // Column 1 of table_info is the column name.
-                    if (string.Equals(reader.GetString(1), "Source", StringComparison.OrdinalIgnoreCase))
-                    {
-                        hasSource = true;
-                    }
+                    existingColumns.Add(reader.GetString(1));
                 }
             }
 
-            if (!hasSource)
+            foreach (var (name, defaultValue) in AddedColumns)
             {
-                await db.Database.ExecuteSqlRawAsync(
-                    "ALTER TABLE FaultCodes ADD COLUMN Source TEXT NOT NULL DEFAULT '';",
-                    cancellationToken);
+                if (!existingColumns.Contains(name))
+                {
+                    // Column names/defaults are compile-time constants above,
+                    // never user input, so composing the DDL is safe here.
+#pragma warning disable EF1002 // interpolated DDL from constants only
+                    await db.Database.ExecuteSqlRawAsync(
+                        $"ALTER TABLE FaultCodes ADD COLUMN {name} TEXT NOT NULL DEFAULT {defaultValue};",
+                        cancellationToken);
+#pragma warning restore EF1002
+                }
             }
         }
         finally
@@ -157,15 +173,23 @@ public static class FaultCodeSeeder
 
             if (string.IsNullOrWhiteSpace(code.System)
                 || string.IsNullOrWhiteSpace(code.Title)
+                || string.IsNullOrWhiteSpace(code.TitleHe)
                 || string.IsNullOrWhiteSpace(code.PlainExplanation)
+                || string.IsNullOrWhiteSpace(code.PlainExplanationHe)
                 || code.CommonCauses.Count == 0
                 || code.CommonCauses.Any(string.IsNullOrWhiteSpace)
+                // Hebrew causes mirror the English ones 1:1, so a translation
+                // can never silently drift out of sync with its source.
+                || code.CommonCausesHe.Count != code.CommonCauses.Count
+                || code.CommonCausesHe.Any(string.IsNullOrWhiteSpace)
                 || string.IsNullOrWhiteSpace(code.DriveAdvice)
+                || string.IsNullOrWhiteSpace(code.DriveAdviceHe)
                 || string.IsNullOrWhiteSpace(code.Source))
             {
                 throw new InvalidOperationException(
                     $"Seed entry '{code.Code}' is incomplete: system, title, explanation, " +
-                    "at least one cause, drive advice and a definition source are all required.");
+                    "at least one cause, drive advice and a definition source are all " +
+                    "required, in English and Hebrew alike.");
             }
         }
     }

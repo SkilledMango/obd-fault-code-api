@@ -58,7 +58,8 @@ public sealed class FaultCodeCatalogue(ObdDbContext db)
     /// <summary>
     /// Filters the catalogue. Every supplied filter must match; a null or
     /// blank filter matches everything. Text search is case-insensitive
-    /// (SQLite LIKE) across code, title and explanation.
+    /// (SQLite LIKE) across code, title and explanation in both languages,
+    /// so a Hebrew keyword finds the entry just as an English one does.
     /// </summary>
     public async Task<IReadOnlyList<FaultCode>> SearchAsync(
         string? system, Severity? severity, string? text,
@@ -88,7 +89,9 @@ public sealed class FaultCodeCatalogue(ObdDbContext db)
             query = query.Where(e =>
                 EF.Functions.Like(e.Code, pattern, "\\")
                 || EF.Functions.Like(e.Title, pattern, "\\")
-                || EF.Functions.Like(e.PlainExplanation, pattern, "\\"));
+                || EF.Functions.Like(e.TitleHe, pattern, "\\")
+                || EF.Functions.Like(e.PlainExplanation, pattern, "\\")
+                || EF.Functions.Like(e.PlainExplanationHe, pattern, "\\"));
         }
 
         var entities = await query

@@ -36,7 +36,9 @@ public sealed class ObdDbContext(DbContextOptions<ObdDbContext> options)
             entity.Property(e => e.Code).HasMaxLength(5);
             entity.Property(e => e.System).IsRequired().HasMaxLength(32);
             entity.Property(e => e.Title).IsRequired();
+            entity.Property(e => e.TitleHe).IsRequired();
             entity.Property(e => e.PlainExplanation).IsRequired();
+            entity.Property(e => e.PlainExplanationHe).IsRequired();
             // Severity as readable text in the database, not a bare integer,
             // so the SQLite file stays inspectable by hand.
             entity.Property(e => e.Severity)
@@ -45,7 +47,11 @@ public sealed class ObdDbContext(DbContextOptions<ObdDbContext> options)
             entity.Property(e => e.CommonCauses)
                 .HasConversion(causesConverter, causesComparer)
                 .IsRequired();
+            entity.Property(e => e.CommonCausesHe)
+                .HasConversion(causesConverter, causesComparer)
+                .IsRequired();
             entity.Property(e => e.DriveAdvice).IsRequired();
+            entity.Property(e => e.DriveAdviceHe).IsRequired();
             entity.Property(e => e.Source).IsRequired();
 
             entity.HasIndex(e => e.System);
